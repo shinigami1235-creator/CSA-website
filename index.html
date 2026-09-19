@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSA Medical Aesthetics | Dr. Contessa Salvador-Alapag, Angeles City</title>
-<meta name="description" content="Doctor-led skin and aesthetic care in Angeles City, Pampanga. Ultherapy, HIKO nose threads, thread lifts, lasers, facials and medical dermatology by Dr. Contessa Salvador-Alapag.">
+<meta name="description" content="Skin and aesthetic clinic in Angeles City, Pampanga, owned and run by Dr. Contessa Salvador-Alapag, MD. Ultherapy, HIKO nose threads, thread lifts, lasers, facials and treatment of skin conditions.">
 <meta name="theme-color" content="#123f40">
 <meta property="og:title" content="CSA Medical Aesthetics">
-<meta property="og:description" content="Doctor-led skin and aesthetic care in Angeles City, Pampanga.">
+<meta property="og:description" content="Skin and aesthetic clinic in Angeles City, Pampanga, owned and run by Dr. Contessa Salvador-Alapag, MD.">
 <meta property="og:image" content="assets/reception.jpg">
 <link rel="icon" href="assets/butterfly.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,15 +60,15 @@ html{scrollbar-color:var(--teal-600) var(--marble-2)}
 .btn.line:hover{background:rgba(81,35,71,.06)}
 
 /* ---------- header ---------- */
-.hdr{position:fixed;inset:0 0 auto;z-index:40;transition:background-color .4s,box-shadow .4s,backdrop-filter .4s}
+.hdr{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top,0px);transition:background-color .4s,box-shadow .4s,backdrop-filter .4s}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .hdr.solid{background:rgba(11,44,46,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(240,207,134,.18)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--marble)}
 .brand img{height:52px;width:auto}
 .brand span{font:500 .7rem/1.25 "Hanken Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
 .nav{display:flex;align-items:center;gap:30px}
-.nav a{color:var(--marble);text-decoration:none;font-size:.95rem;font-weight:500;position:relative;padding:6px 0}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
+.nav a{color:var(--marble);text-decoration:none;font-size:.95rem;font-weight:500;position:relative;padding:12px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{padding:.7em 1.15em;font-size:.9rem}
 .nav .btn::after{display:none}
@@ -83,7 +83,7 @@ html{scrollbar-color:var(--teal-600) var(--marble-2)}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:var(--marble);background:var(--teal-950);overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:var(--marble);background:var(--teal-950);overflow:hidden;overflow:clip;isolation:isolate}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
   linear-gradient(90deg,rgba(11,44,46,.94) 0%,rgba(11,44,46,.78) 38%,rgba(11,44,46,.25) 70%,rgba(11,44,46,.45) 100%),
@@ -150,7 +150,7 @@ section{position:relative;scroll-margin-top:70px}
 .yt button:hover .play{transform:scale(1.08)}
 .yt .play svg{width:26px;height:26px;margin-left:4px}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.feat .link{color:var(--gold-hi);font-weight:600;text-decoration:none;display:inline-flex;gap:.4em;align-items:center;margin-top:8px}
+.feat .link{color:var(--gold-hi);font-weight:600;text-decoration:none;display:inline-flex;gap:.4em;align-items:center;margin-top:8px;padding:10px 0}
 .feat .link:hover{text-decoration:underline}
 @media (max-width:900px){
   .feat.hiko,.feat.ulth,.feat.col,.feat.thr{grid-column:1/-1;grid-row:auto;min-height:0}
@@ -158,7 +158,7 @@ section{position:relative;scroll-margin-top:70px}
 }
 
 /* ---------- menu boards ---------- */
-.menu{background:var(--teal-900);color:var(--marble);overflow:hidden}
+.menu{background:var(--teal-900);color:var(--marble);overflow:hidden;overflow:clip}
 .menu .sec-head h2{color:var(--gold-hi)}
 .menu .sec-head p{color:#cfe0dc}
 .menu .branches{position:absolute;right:-60px;top:40px;width:420px;opacity:.28;pointer-events:none}
@@ -181,7 +181,8 @@ section{position:relative;scroll-margin-top:70px}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .menu-foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:28px;color:#cfe0dc}
 .menu-foot p{margin:0;max-width:52ch}
-@media (max-width:800px){.panel{grid-template-columns:1fr}.panel ul{columns:1}}
+@media (max-width:800px){.panel{grid-template-columns:1fr}}
+@media (max-width:560px){.panel ul{columns:1}.tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad) 6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;scroll-snap-align:start}}
 
 /* ---------- doctor ---------- */
 .doc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
@@ -232,7 +233,7 @@ section{position:relative;scroll-margin-top:70px}
 
 
 /* ---------- reviews ---------- */
-.reviews{background:var(--plum);color:var(--marble);overflow:hidden}
+.reviews{background:var(--plum);color:var(--marble);overflow:hidden;overflow:clip}
 .rev-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);align-items:start}
 .rev-side{position:sticky;top:110px}
 .rev-side h2{font-size:clamp(2.2rem,4.4vw,3.6rem);color:var(--gold-hi);margin-bottom:26px}
@@ -245,7 +246,7 @@ section{position:relative;scroll-margin-top:70px}
 .rev-side .btn.ghost{--fg:var(--marble)}
 .quotes{columns:2;column-gap:18px}
 .q{break-inside:avoid;margin:0 0 18px;background:rgba(245,240,233,.06);border:1px solid rgba(240,207,134,.22);border-radius:var(--r);padding:26px 24px 22px;transition:background-color .3s,transform .4s var(--ease-out)}
-.q:hover{background:rgba(245,240,233,.1);transform:translateY(-3px)}
+@media (hover:hover){.q:hover{background:rgba(245,240,233,.1);transform:translateY(-3px)}}
 .q .stars svg{width:15px;height:15px}
 .q blockquote{margin:14px 0 18px;font-size:1.02rem;line-height:1.55;color:#f7ecf3}
 .q.big blockquote{font:400 clamp(1.3rem,2vw,1.6rem)/1.35 Gloock,serif;color:var(--marble)}
@@ -262,6 +263,7 @@ section{position:relative;scroll-margin-top:70px}
 .info div{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start}
 .info svg{width:22px;height:22px;color:var(--copper);margin-top:3px}
 .info b{display:block;font-weight:600;margin-bottom:2px}
+.info a{display:inline-block;padding:10px 0;margin:-10px 0}
 .info span,.info a{color:var(--ink-soft)}
 .map{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--marble-2);border:1px solid var(--vein);position:relative}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8) sepia(.12)}
@@ -391,7 +393,7 @@ section{position:relative;scroll-margin-top:70px}
         <li><svg><use href="#i-cap"/></svg><div><b>Valedictorian</b>Doctor of Medicine, Angeles University Foundation</div></li>
         <li><svg><use href="#i-wave"/></svg><div><b>Ultherapy</b>Certified provider</div></li>
         <li><svg><use href="#i-award"/></svg><div><b>Silk Award 2018</b>Leader in Thread Aesthetics</div></li>
-        <li><svg><use href="#i-shield"/></svg><div><b>Since 2010</b>Owned and run by a physician</div></li>
+        <li><svg><use href="#i-shield"/></svg><div><b>Since 2010</b>First clinic opened in Pampanga</div></li>
       </ul>
     </div>
   </div>
@@ -436,7 +438,7 @@ section{position:relative;scroll-margin-top:70px}
           <p>PDO threads lift sagging cheeks, jawline and brows. Body threads are also available. Threads can be combined with filler to reshape the face profile.</p>
         </div>
         <div>
-          <p>Dr. Contessa received the 2018 Silk Award for Leader in Thread Aesthetics. She lectures on thread lifts at international aesthetic conferences.</p>
+          <p>Dr. Contessa received the 2018 Silk Award for Leader in Thread Aesthetics.</p>
           <a class="link" href="https://www.youtube.com/watch?v=svzGcPkd-i0" target="_blank" rel="noopener">Watch: filler and threads for the face profile <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
@@ -567,7 +569,7 @@ section{position:relative;scroll-margin-top:70px}
   <div class="wrap doc-grid">
     <figure class="frame rv">
       <div class="inner"><img src="assets/reception.webp" alt="Marble front desk under the gold CSA sign" loading="lazy" width="1400" height="788" id="docPhoto" style="object-position:50% 40%"></div>
-      <figcaption>CSA Medical Aesthetics, Angeles City</figcaption>
+      <figcaption>Front desk, CSA Medical Aesthetics</figcaption>
     </figure>
     <div class="doc">
       <h2 id="docH" class="rv">Dr. Contessa Salvador-Alapag<span class="perch" data-perch="doc"></span></h2>
@@ -619,7 +621,7 @@ section{position:relative;scroll-margin-top:70px}
       <p class="rv">The clinic is at the Infinity Shoppe on Atlanta Drive, Angeles City, near Ayala Malls MarQuee.</p>
     </div>
     <div class="tour rv">
-      <video id="tourVid" preload="none" playsinline controls poster="assets/reception.webp">
+      <video id="tourVid" preload="none" playsinline poster="assets/reception.webp">
         <source src="assets/csa-tour.mp4" type="video/mp4">
       </video>
       <button class="cover" id="tourCover" aria-label="Play the clinic tour video">
@@ -807,9 +809,9 @@ document.querySelectorAll('.yt').forEach(w=>w.querySelector('button').addEventLi
 /* ---------- clinic tour ---------- */
 (function(){
   const v=document.getElementById('tourVid'),c=document.getElementById('tourCover');
-  const play=()=>{c.hidden=true;v.play().catch(()=>{})};
+  const play=()=>{c.hidden=true;v.controls=true;v.play().catch(()=>{})};
   c.addEventListener('click',play);
-  v.addEventListener('play',()=>c.hidden=true);
+  v.addEventListener('play',()=>{c.hidden=true;v.controls=true});
   document.querySelectorAll('[data-play-tour]').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();document.getElementById('clinic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     setTimeout(play,700);
